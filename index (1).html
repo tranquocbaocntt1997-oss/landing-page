@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Mastery Pro — Biến ý tưởng thành sản phẩm thật bằng AI</title>
+<meta name="description" content="Khóa học AI Mastery Pro: Học cách dùng AI để biến ý tưởng thành sản phẩm thật. 10 chương, từ Zero đến Hero trong 8 tiếng.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050314;
+  --bg-2:#0a0820;
+  --surface:rgba(255,255,255,0.04);
+  --surface-2:rgba(255,255,255,0.07);
+  --border:rgba(180,200,255,0.08);
+  --border-2:rgba(180,200,255,0.16);
+  --text:#eef2ff;
+  --text-dim:#9aa3c7;
+  --text-muted:#5c6390;
+  --cyan:#22d3ee;
+  --cyan-bright:#67e8f9;
+  --purple:#a78bfa;
+  --purple-bright:#c4b5fd;
+  --pink:#f0abfc;
+  --mint:#6ee7b7;
+  --gold:#fde68a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:none;
+}
+.cursor-dot,.cursor-ring{
+  position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+  border-radius:50%;transform:translate(-50%,-50%);
+  transition:opacity .3s;mix-blend-mode:screen;
+}
+.cursor-dot{width:8px;height:8px;background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 24px var(--cyan)}
+.cursor-ring{width:40px;height:40px;border:1.5px solid var(--purple);transition:transform .15s ease-out,opacity .3s,width .3s,height .3s,background .3s}
+.cursor-ring.hover{width:60px;height:60px;background:rgba(167,139,250,0.1);border-color:var(--cyan)}
+@media(max-width:900px){body{cursor:auto}.cursor-dot,.cursor-ring{display:none}}
+
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-aurora{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(167,139,250,0.30), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 85% 15%, rgba(34,211,238,0.22), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(240,171,252,0.12), transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 100%, rgba(110,231,183,0.10), transparent 50%);
+  animation:auroraShift 20s ease-in-out infinite;
+}
+@keyframes auroraShift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(-2%,1%) scale(1.05)}
+  66%{transform:translate(2%,-1%) scale(0.98)}
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(180,200,255,0.035) 1px,transparent 1px),
+    linear-gradient(90deg, rgba(180,200,255,0.035) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%);
+}
+.bg-noise{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.025;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+nav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
+  width:calc(100% - 32px);max-width:1100px;
+  background:rgba(10,8,32,0.65);
+  backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--border-2);border-radius:16px;padding:14px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+.logo{
+  font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:18px;
+  background:linear-gradient(135deg,#fff 0%,var(--cyan-bright) 50%,var(--purple-bright) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;
+}
+.logo-orb{
+  width:24px;height:24px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--cyan),var(--purple),var(--pink),var(--cyan));
+  box-shadow:0 0 16px var(--cyan);
+  animation:spin 8s linear infinite;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav-links{display:flex;gap:6px;list-style:none;font-size:13px}
+.nav-links a{
+  color:var(--text-dim);text-decoration:none;padding:8px 12px;border-radius:8px;
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.nav-links a .num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cyan);opacity:.7}
+.nav-cta{
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  color:#050314;padding:10px 18px;border-radius:10px;
+  text-decoration:none;font-weight:700;font-size:13px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 20px rgba(34,211,238,0.4);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(34,211,238,0.6)}
+@media(max-width:900px){.nav-links{display:none}}
+
+.hero{padding:160px 0 60px;text-align:center;position:relative}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;background:var(--surface);
+  border:1px solid var(--border-2);border-radius:100px;
+  font-size:13px;color:var(--text-dim);margin-bottom:32px;
+  backdrop-filter:blur(10px);
+  animation:fadeInDown 0.8s ease-out;
+}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--mint);box-shadow:0 0 12px var(--mint);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(40px,7vw,84px);
+  font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:24px;
+  animation:fadeInUp 1s ease-out 0.2s both;
+}
+.hero h1 .line-1{
+  background:linear-gradient(180deg,#fff 0%,#c4b5fd 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;display:block;
+}
+.hero h1 .highlight{
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 50%,var(--pink) 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;animation:gradientShift 5s ease infinite;
+}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero p.lead{
+  font-size:clamp(16px,1.5vw,19px);color:var(--text-dim);
+  max-width:680px;margin:0 auto 40px;
+  animation:fadeInUp 1s ease-out 0.4s both;
+}
+.hero p.lead strong{color:var(--text)}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:60px;animation:fadeInUp 1s ease-out 0.6s both}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--purple) 100%);
+  color:#050314;padding:16px 32px;border-radius:14px;
+  text-decoration:none;font-weight:700;font-size:15px;
+  display:inline-flex;align-items:center;gap:10px;
+  box-shadow:0 8px 32px rgba(34,211,238,0.4);
+  transition:all .3s;border:none;cursor:none;position:relative;overflow:hidden;
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#fff,var(--purple-bright));
+  opacity:0;transition:opacity .3s;
+}
+.btn-primary>*{position:relative;z-index:1}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 40px rgba(167,139,250,0.6)}
+.btn-primary:hover::before{opacity:1}
+.btn-secondary{
+  background:var(--surface);color:var(--text);padding:16px 28px;border-radius:14px;
+  text-decoration:none;font-weight:600;font-size:15px;
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border-2);
+  backdrop-filter:blur(10px);transition:all .2s;cursor:none;
+}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--cyan);transform:translateY(-2px)}
+
+.mascot-wrap{
+  margin:40px auto 60px;position:relative;
+  width:100%;max-width:480px;height:380px;perspective:1000px;
+}
+.mascot{position:relative;width:100%;height:100%;animation:floatY 6s ease-in-out infinite;transition:transform .15s ease-out}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.mascot-svg{width:100%;height:100%;filter:drop-shadow(0 20px 40px rgba(34,211,238,0.3))}
+.mascot-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(34,211,238,0.25),transparent 60%);
+  filter:blur(40px);animation:pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow{0%,100%{opacity:0.5}50%{opacity:1}}
+.speech-bubble{
+  position:absolute;top:10%;right:-5%;
+  background:rgba(15,12,40,0.9);backdrop-filter:blur(20px);
+  border:1px solid var(--cyan);border-radius:18px;padding:14px 18px;
+  font-size:13px;font-weight:500;color:var(--text);max-width:200px;
+  box-shadow:0 8px 24px rgba(34,211,238,0.3);
+  animation:wobble 5s ease-in-out infinite;transition:opacity .3s;
+}
+.speech-bubble::after{
+  content:'';position:absolute;bottom:20px;left:-8px;
+  width:0;height:0;border-style:solid;border-width:8px 10px 8px 0;
+  border-color:transparent var(--cyan) transparent transparent;
+}
+@keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(max-width:600px){
+  .speech-bubble{right:0;top:-20px;font-size:12px;padding:10px 14px;max-width:160px}
+  .mascot-wrap{height:280px;max-width:300px}
+}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  max-width:900px;margin:0 auto;
+  background:var(--border-2);border:1px solid var(--border-2);
+  border-radius:20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+.stat{background:rgba(10,8,32,0.7);backdrop-filter:blur(20px);padding:28px 20px;transition:background .3s}
+.stat:hover{background:rgba(10,8,32,0.9)}
+.stat .val{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:36px;font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;
+}
+.stat .label{font-size:13px;color:var(--text-dim);margin-top:6px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.partners-section{padding:60px 0 40px;position:relative;z-index:2}
+.partners-title{
+  text-align:center;font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.2em;color:var(--text-muted);
+  text-transform:uppercase;margin-bottom:30px;
+}
+.partners-track{
+  display:flex;justify-content:center;align-items:center;
+  gap:50px;flex-wrap:wrap;
+  filter:grayscale(50%);opacity:0.7;transition:all .3s;
+}
+.partners-track:hover{filter:grayscale(0%);opacity:1}
+.partner-logo{
+  font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:18px;
+  color:var(--text-dim);padding:8px 16px;
+  display:flex;align-items:center;gap:8px;
+  transition:transform .3s,color .3s;cursor:none;
+}
+.partner-logo:hover{color:var(--cyan);transform:scale(1.1)}
+.partner-logo svg{width:24px;height:24px;flex-shrink:0}
+
+section{padding:100px 0;position:relative;z-index:2}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;
+  color:var(--cyan);margin-bottom:16px;
+  text-transform:uppercase;letter-spacing:0.1em;
+}
+.section-tag::before{content:'';width:24px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.section-title{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(32px,5vw,56px);
+  font-weight:800;line-height:1.15;letter-spacing:-0.02em;margin-bottom:20px;
+  background:linear-gradient(180deg,#fff 0%,#c4b5fd 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.section-sub{font-size:17px;color:var(--text-dim);max-width:640px;margin-bottom:60px}
+
+.problem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.problem-card{
+  background:linear-gradient(180deg,var(--surface) 0%,transparent 100%);
+  border:1px solid var(--border);border-radius:20px;padding:28px;
+  backdrop-filter:blur(20px);
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+  position:relative;overflow:hidden;transform-style:preserve-3d;
+}
+.problem-card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 20px 40px rgba(34,211,238,0.15)}
+.problem-card .icon{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(240,171,252,0.2),rgba(167,139,250,0.15));
+  border:1px solid rgba(240,171,252,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;
+}
+.problem-card h3{font-family:'Be Vietnam Pro',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px}
+.problem-card p{color:var(--text-dim);font-size:14.5px}
+
+.solution-wrap{
+  background:linear-gradient(135deg,rgba(34,211,238,0.06) 0%,rgba(167,139,250,0.08) 50%,rgba(240,171,252,0.05) 100%);
+  border:1px solid var(--border-2);border-radius:32px;padding:60px 50px;
+  position:relative;overflow:hidden;
+}
+.solution-wrap::before{
+  content:'';position:absolute;top:-50%;right:-20%;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,0.2) 0%,transparent 70%);
+  pointer-events:none;animation:floatBlob 10s ease-in-out infinite;
+}
+.solution-wrap::after{
+  content:'';position:absolute;bottom:-30%;left:-10%;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(167,139,250,0.18) 0%,transparent 70%);
+  pointer-events:none;animation:floatBlob 12s ease-in-out infinite reverse;
+}
+@keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.1)}}
+.solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+@media(max-width:800px){.solution-grid{grid-template-columns:1fr;gap:40px}.solution-wrap{padding:40px 28px}}
+.solution-list{list-style:none}
+.solution-list li{
+  padding:16px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:14px;transition:transform .3s;
+}
+.solution-list li:hover{transform:translateX(6px)}
+.solution-list li:last-child{border-bottom:none}
+.solution-list .check{
+  flex-shrink:0;width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(135deg,var(--mint),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  color:#050314;font-weight:900;font-size:14px;
+  box-shadow:0 4px 12px rgba(110,231,183,0.3);
+}
+.solution-list strong{display:block;margin-bottom:4px;font-weight:600}
+.solution-list span{color:var(--text-dim);font-size:14.5px}
+
+.chapters{display:grid;gap:16px}
+.chapter{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:24px 28px;
+  display:grid;grid-template-columns:80px 1fr auto;gap:24px;align-items:center;
+  backdrop-filter:blur(20px);transition:all .3s;cursor:none;
+  position:relative;overflow:hidden;
+}
+.chapter::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple));
+  transform:scaleY(0);transition:transform .3s;transform-origin:top;
+}
+.chapter:hover{border-color:var(--border-2);transform:translateX(6px);background:var(--surface-2)}
+.chapter:hover::before{transform:scaleY(1)}
+.chapter-num{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.chapter-num .ch-big{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:32px;font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.chapter-content h4{font-family:'Be Vietnam Pro',sans-serif;font-size:18px;font-weight:700;margin-bottom:4px}
+.chapter-content p{color:var(--text-dim);font-size:14px}
+.chapter-time{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-muted);
+  padding:6px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;
+}
+@media(max-width:700px){
+  .chapter{grid-template-columns:auto 1fr;gap:16px;padding:20px}
+  .chapter-time{display:none}
+}
+
+.included-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.included-card{
+  background:linear-gradient(180deg,rgba(15,12,40,0.9) 0%,rgba(15,12,40,0.5) 100%);
+  border:1px solid var(--border-2);border-radius:20px;padding:28px;
+  backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:transform .3s;
+}
+.included-card:hover{transform:translateY(-6px)}
+.included-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+  background-size:200% 100%;animation:slideGradient 3s linear infinite;
+}
+@keyframes slideGradient{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+.included-icon{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(34,211,238,0.15),rgba(167,139,250,0.15));
+  border:1px solid var(--border-2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:18px;
+}
+.included-card h4{font-family:'Be Vietnam Pro',sans-serif;font-size:18px;font-weight:700;margin-bottom:10px}
+.included-card p{color:var(--text-dim);font-size:14.5px;line-height:1.6}
+
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.result-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:24px;backdrop-filter:blur(20px);
+  display:flex;align-items:flex-start;gap:16px;transition:all .3s;
+}
+.result-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.result-card .num{
+  flex-shrink:0;font-family:'Be Vietnam Pro',sans-serif;font-size:24px;font-weight:800;
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(167,139,250,0.2),rgba(34,211,238,0.2));
+  border:1px solid var(--border-2);color:var(--cyan);
+}
+.result-card h4{font-family:'Be Vietnam Pro',sans-serif;font-size:16px;font-weight:700;margin-bottom:6px}
+.result-card p{font-size:14px;color:var(--text-dim)}
+
+.instructor{
+  background:linear-gradient(135deg,rgba(34,211,238,0.08),rgba(167,139,250,0.08));
+  border:1px solid var(--border-2);border-radius:28px;padding:50px;
+  display:grid;grid-template-columns:280px 1fr;gap:50px;align-items:center;
+  backdrop-filter:blur(20px);position:relative;overflow:hidden;
+}
+.instructor::before{
+  content:'';position:absolute;top:-50%;right:-20%;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(34,211,238,0.15),transparent 60%);
+  pointer-events:none;
+}
+@media(max-width:700px){.instructor{grid-template-columns:1fr;text-align:center;padding:32px;gap:30px}}
+.instructor-mascot{width:280px;height:280px;position:relative;margin:0 auto;animation:floatY 5s ease-in-out infinite}
+.instructor-mascot svg{width:100%;height:100%;filter:drop-shadow(0 12px 40px rgba(34,211,238,0.4))}
+.instructor h3{font-family:'Be Vietnam Pro',sans-serif;font-size:32px;font-weight:800;margin-bottom:8px;letter-spacing:-0.02em}
+.instructor h3 .joke{
+  font-size:14px;color:var(--cyan);font-weight:500;
+  font-family:'Be Vietnam Pro',sans-serif;display:block;margin-top:4px;
+  letter-spacing:0;font-style:italic;
+}
+.instructor .role{color:var(--purple-bright);font-weight:600;margin-bottom:16px;font-size:15px}
+.instructor p{color:var(--text-dim);margin-bottom:20px;font-size:15px;position:relative}
+.instructor-creds{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+@media(max-width:700px){.instructor-creds{justify-content:center}}
+.cred{
+  padding:6px 14px;background:var(--surface);
+  border:1px solid var(--border-2);border-radius:100px;
+  font-size:13px;color:var(--text-dim);
+}
+.cred.special{
+  background:linear-gradient(135deg,rgba(34,211,238,0.15),rgba(167,139,250,0.15));
+  color:var(--cyan-bright);border-color:var(--cyan);
+}
+
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.testimonial{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:28px;backdrop-filter:blur(20px);transition:all .3s;
+}
+.testimonial:hover{border-color:var(--border-2);transform:translateY(-4px)}
+.testimonial-stars{color:var(--gold);margin-bottom:14px;font-size:14px;letter-spacing:2px}
+.testimonial-text{font-size:15px;color:var(--text);margin-bottom:20px;font-style:italic;line-height:1.7}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.testimonial-author .avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:white;font-size:14px;
+}
+.testimonial-author .info strong{display:block;font-size:14px;font-weight:600}
+.testimonial-author .info span{font-size:12px;color:var(--text-muted)}
+
+.pricing-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:900px;margin:0 auto}
+.price-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:36px 32px;backdrop-filter:blur(20px);
+  position:relative;transition:transform .3s;
+}
+.price-card:hover{transform:translateY(-6px)}
+.price-card.featured{
+  background:linear-gradient(180deg,rgba(34,211,238,0.12),rgba(167,139,250,0.08));
+  border:1px solid var(--cyan);box-shadow:0 20px 60px rgba(34,211,238,0.2);
+}
+.price-card.featured::before{
+  content:'PHỔ BIẾN NHẤT';
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#050314;font-size:11px;font-weight:700;letter-spacing:0.1em;
+  padding:6px 14px;border-radius:100px;
+}
+.price-card h3{font-family:'Be Vietnam Pro',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.price-card .desc{color:var(--text-dim);font-size:14px;margin-bottom:24px}
+.price{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.price .amount{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:48px;font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.price-original{font-size:14px;color:var(--text-muted);text-decoration:line-through;margin-bottom:20px}
+.price-features{list-style:none;margin:24px 0}
+.price-features li{
+  padding:10px 0;font-size:14px;
+  display:flex;align-items:flex-start;gap:10px;color:var(--text-dim);
+}
+.price-features li::before{content:'✓';color:var(--mint);font-weight:700}
+.price-cta{
+  display:block;width:100%;text-align:center;padding:14px;border-radius:12px;
+  text-decoration:none;font-weight:700;font-size:14px;
+  transition:all .2s;cursor:none;border:none;
+}
+.price-cta.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#050314}
+.price-cta.primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(34,211,238,0.5)}
+.price-cta.outline{background:var(--surface);color:var(--text);border:1px solid var(--border-2)}
+.price-cta.outline:hover{border-color:var(--cyan)}
+
+.faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+.faq-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;backdrop-filter:blur(20px);
+  overflow:hidden;transition:border-color .2s;
+}
+.faq-item[open]{border-color:var(--border-2)}
+.faq-item summary{
+  padding:22px 26px;cursor:none;font-weight:600;font-size:15.5px;
+  display:flex;align-items:center;justify-content:space-between;
+  list-style:none;font-family:'Be Vietnam Pro',sans-serif;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:'+';font-size:24px;color:var(--cyan);
+  transition:transform .3s;font-weight:300;
+}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item .answer{padding:0 26px 22px;color:var(--text-dim);font-size:14.5px;line-height:1.7}
+
+.final-cta{
+  text-align:center;
+  background:linear-gradient(135deg,rgba(34,211,238,0.15),rgba(167,139,250,0.15));
+  border:1px solid var(--border-2);border-radius:32px;padding:80px 40px;
+  backdrop-filter:blur(20px);position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 30% 50%,rgba(34,211,238,0.25),transparent 50%),
+    radial-gradient(circle at 70% 50%,rgba(167,139,250,0.25),transparent 50%);
+  pointer-events:none;animation:auroraShift 15s ease-in-out infinite;
+}
+.final-cta h2{
+  font-family:'Be Vietnam Pro',sans-serif;font-size:clamp(32px,5vw,52px);
+  font-weight:800;margin-bottom:20px;letter-spacing:-0.02em;line-height:1.15;
+  background:linear-gradient(180deg,#fff,var(--purple-bright));
+  -webkit-background-clip:text;background-clip:text;color:transparent;position:relative;
+}
+.final-cta p{font-size:17px;color:var(--text-dim);max-width:560px;margin:0 auto 36px;position:relative}
+
+footer{border-top:1px solid var(--border);padding:40px 0 30px;text-align:center;margin-top:60px;position:relative;z-index:2}
+footer p{color:var(--text-muted);font-size:13px}
+footer a{color:var(--cyan);text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* === FLOATING COMPANION ROBOT === */
+.floating-mascot{
+  position:fixed;
+  bottom:24px;right:24px;
+  width:120px;height:120px;
+  z-index:90;
+  pointer-events:auto;
+  cursor:none;
+  opacity:0;
+  transform:translateY(40px) scale(0.8);
+  transition:opacity .6s ease, transform .6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation:floatCompanion 4s ease-in-out infinite;
+  animation-play-state:paused;
+}
+.floating-mascot.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  animation-play-state:running;
+}
+@keyframes floatCompanion{
+  0%,100%{margin-top:0}
+  50%{margin-top:-12px}
+}
+.floating-mascot svg{
+  width:100%;height:100%;
+  filter:drop-shadow(0 8px 24px rgba(34,211,238,0.5));
+}
+.floating-mascot::after{
+  content:'';position:absolute;inset:-20%;
+  background:radial-gradient(circle at center, rgba(34,211,238,0.3), transparent 60%);
+  filter:blur(20px);
+  z-index:-1;
+  animation:companionPulse 3s ease-in-out infinite;
+}
+@keyframes companionPulse{
+  0%,100%{opacity:.5;transform:scale(1)}
+  50%{opacity:.9;transform:scale(1.1)}
+}
+.companion-bubble{
+  position:fixed;
+  bottom:140px;right:24px;
+  max-width:220px;
+  background:rgba(15,12,40,0.95);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--cyan);
+  border-radius:16px;
+  padding:12px 16px;
+  font-size:13px;font-weight:500;color:var(--text);
+  box-shadow:0 8px 24px rgba(34,211,238,0.3);
+  z-index:91;
+  opacity:0;
+  transform:translateY(10px) scale(0.9);
+  transition:opacity .4s, transform .4s;
+  pointer-events:none;
+}
+.companion-bubble::after{
+  content:'';position:absolute;
+  bottom:-8px;right:40px;
+  width:0;height:0;
+  border-style:solid;
+  border-width:8px 8px 0 8px;
+  border-color:var(--cyan) transparent transparent transparent;
+}
+.companion-bubble.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.floating-mascot:hover{
+  animation-play-state:paused;
+  transform:translateY(-8px) scale(1.1) rotate(-5deg);
+  transition:transform .3s;
+}
+@media(max-width:600px){
+  .floating-mascot{width:80px;height:80px;bottom:16px;right:16px}
+  .companion-bubble{bottom:100px;right:16px;max-width:180px;font-size:12px}
+}
+
+::selection{background:var(--cyan);color:#050314}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--purple)}
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="bg-aurora"></div>
+<div class="bg-grid"></div>
+<div class="bg-noise"></div>
+
+<nav>
+  <div class="logo"><div class="logo-orb"></div>AI Mastery.Pro</div>
+  <ul class="nav-links">
+    <li><a href="#problem"><span class="num">01</span>Vấn đề</a></li>
+    <li><a href="#solution"><span class="num">02</span>Giải pháp</a></li>
+    <li><a href="#curriculum"><span class="num">03</span>Chương trình</a></li>
+    <li><a href="#instructor"><span class="num">04</span>Giảng viên</a></li>
+    <li><a href="#pricing"><span class="num">05</span>Học phí</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Đăng ký ngay →</a>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>Khóa học đang mở đăng ký — Ưu đãi đến hết tháng</span>
+    </div>
+    <h1>
+      <span class="line-1">Biến ý tưởng thành</span>
+      <span class="highlight">sản phẩm thật bằng AI</span>
+    </h1>
+    <p class="lead">
+      <strong>Không cần biết lập trình. Không cần background IT.</strong>
+      Bạn mô tả ý tưởng, AI làm ra phần mềm chạy thật.
+      10 chương, từ <strong>Zero → Hero</strong> chỉ trong 8 tiếng.
+    </p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn-primary">
+        <span>🚀 Bắt đầu ngay</span><span>→</span>
+      </a>
+      <a href="#curriculum" class="btn-secondary">▶ Xem mình sẽ học gì</a>
+    </div>
+
+    <div class="mascot-wrap">
+      <div class="mascot-glow"></div>
+      <div class="mascot" id="heroMascot">
+        <svg class="mascot-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#67e8f9"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a0820"/>
+              <stop offset="100%" stop-color="#1e1b4b"/>
+            </linearGradient>
+            <radialGradient id="eyeGlow">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <line x1="150" y1="50" x2="150" y2="30" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="150" cy="25" r="8" fill="#f0abfc">
+            <animate attributeName="r" values="8;10;8" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <rect x="80" y="55" width="140" height="120" rx="30" fill="url(#bodyGrad)" stroke="#fff" stroke-width="2" stroke-opacity="0.3"/>
+          <rect x="100" y="80" width="100" height="70" rx="14" fill="url(#screenGrad)" stroke="#22d3ee" stroke-width="1.5"/>
+          <g id="mascot-eyes">
+            <circle cx="125" cy="115" r="9" fill="#22d3ee">
+              <animate attributeName="r" values="9;9;1;9;9" dur="4s" repeatCount="indefinite" keyTimes="0;0.45;0.5;0.55;1"/>
+            </circle>
+            <circle cx="175" cy="115" r="9" fill="#22d3ee">
+              <animate attributeName="r" values="9;9;1;9;9" dur="4s" repeatCount="indefinite" keyTimes="0;0.45;0.5;0.55;1"/>
+            </circle>
+            <circle cx="125" cy="115" r="20" fill="url(#eyeGlow)" opacity="0.6"/>
+            <circle cx="175" cy="115" r="20" fill="url(#eyeGlow)" opacity="0.6"/>
+          </g>
+          <path d="M 130 138 Q 150 148 170 138" stroke="#22d3ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="80" cy="100" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <circle cx="80" cy="130" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <circle cx="220" cy="100" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <circle cx="220" cy="130" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <rect x="100" y="180" width="100" height="60" rx="14" fill="url(#bodyGrad)" stroke="#fff" stroke-width="2" stroke-opacity="0.3"/>
+          <circle cx="150" cy="210" r="10" fill="#f0abfc">
+            <animate attributeName="fill-opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/>
+          </circle>
+          <rect x="65" y="185" width="20" height="40" rx="10" fill="url(#bodyGrad)"/>
+          <rect x="215" y="185" width="20" height="40" rx="10" fill="url(#bodyGrad)"/>
+          <circle cx="75" cy="230" r="12" fill="#67e8f9"/>
+          <circle cx="225" cy="230" r="12" fill="#67e8f9">
+            <animateTransform attributeName="transform" type="rotate"
+              values="0 225 200; 20 225 200; -10 225 200; 0 225 200"
+              dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <ellipse cx="150" cy="260" rx="60" ry="6" fill="#000" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="speech-bubble">
+        Mua khóa học đi mà! 🥺<br>Tôi cô đơn lắm rồi 🤖
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="val" data-count="500">0</div><div class="label">Học viên</div></div>
+      <div class="stat"><div class="val" data-count="10">0</div><div class="label">Chương học</div></div>
+      <div class="stat"><div class="val" data-count="98" data-suffix="%">0%</div><div class="label">Hài lòng</div></div>
+      <div class="stat"><div class="val">0</div><div class="label">Dòng code phải nhớ</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="partners-section">
+  <div class="container">
+    <div class="partners-title">Được tin tưởng bởi các đối tác đồng hành</div>
+    <div class="partners-track">
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z" stroke="currentColor" stroke-width="2"/><path d="M12 22V12M2 7l10 5 10-5" stroke="currentColor" stroke-width="2"/></svg>
+        TechTok
+      </div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2"/></svg>
+        VibeAI
+      </div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        CodeMaster9000
+      </div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z" stroke="currentColor" stroke-width="2"/></svg>
+        NeoStack
+      </div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" stroke="currentColor" stroke-width="2"/></svg>
+        QuantumByte
+      </div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6" stroke="currentColor" stroke-width="2"/></svg>
+        PromptLab
+      </div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 2,22 22,22" stroke="currentColor" stroke-width="2"/></svg>
+        ZenithAI
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">01 · Có phải bạn?</div>
+      <h2 class="section-title">Những điều đang cản bước bạn</h2>
+      <p class="section-sub">Nếu bạn đang đọc tới đây, chắc hẳn bạn đã từng trải qua ít nhất một trong những điều dưới đây.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal tilt"><div class="icon">💡</div><h3>Có ý tưởng nhưng không biết bắt đầu</h3><p>Mường tượng ra một app tuyệt vời nhưng mở máy lên không biết gõ cái gì đầu tiên.</p></div>
+      <div class="problem-card reveal tilt"><div class="icon">📚</div><h3>Học 3 tháng vẫn loay hoay</h3><p>HTML, CSS, JS, React, Node... học hoài mà vẫn chưa làm được gì ra hồn.</p></div>
+      <div class="problem-card reveal tilt"><div class="icon">💸</div><h3>Thuê dev tốn kém, chờ đợi mỏi mòn</h3><p>Mỗi lần muốn sửa gì cũng phải nhắn người khác, vừa chậm vừa đắt.</p></div>
+      <div class="problem-card reveal tilt"><div class="icon">🤖</div><h3>Dùng AI nhưng kết quả lung tung</h3><p>Hỏi ChatGPT/Claude mãi nhưng code lỗi tùm lum, không biết debug thế nào.</p></div>
+      <div class="problem-card reveal tilt"><div class="icon">⏰</div><h3>Bận rộn, không có thời gian học bài bản</h3><p>Đi làm về mệt, lướt YouTube thì rối, đọc sách thì ngủ gục giữa chương 2.</p></div>
+      <div class="problem-card reveal tilt"><div class="icon">🎯</div><h3>Muốn ra sản phẩm thật, không chỉ lý thuyết</h3><p>Làm xong khóa học rồi mà vẫn không có gì để show, không có gì để bán.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">02 · Giải pháp</div>
+      <h2 class="section-title">AI Mastery Pro là gì?</h2>
+    </div>
+    <div class="solution-wrap reveal">
+      <div class="solution-grid">
+        <div>
+          <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:26px;font-weight:700;margin-bottom:16px;line-height:1.2">
+            Một khóa học <span style="color:var(--cyan)">thực chiến</span> dạy bạn dùng AI để build sản phẩm thật — không màu mè, không lý thuyết suông.
+          </h3>
+          <p style="color:var(--text-dim);font-size:15px">
+            Bạn sẽ học cách "nói chuyện" với AI để nó hiểu đúng ý, viết đúng code, sửa đúng lỗi. Hết khóa, bạn có sản phẩm thật để khoe — không phải mớ slide.
+          </p>
+        </div>
+        <ul class="solution-list">
+          <li><span class="check">✓</span><div><strong>Học bằng làm, không thuộc lòng</strong><span>Mỗi chương = 1 project hoàn chỉnh, không ngồi xem suông.</span></div></li>
+          <li><span class="check">✓</span><div><strong>Lộ trình từ Zero đến sản phẩm bán được</strong><span>Bắt đầu từ con số 0, kết thúc với app desktop chạy thật.</span></div></li>
+          <li><span class="check">✓</span><div><strong>Bài tập thực tế, có review</strong><span>Mỗi chương có bài tập, mentor review trực tiếp.</span></div></li>
+          <li><span class="check">✓</span><div><strong>Hỗ trợ trọn đời trong cộng đồng</strong><span>Hỏi gì được trả lời nấy, không lo bị bỏ rơi sau khi học xong.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">03 · Chương trình học</div>
+      <h2 class="section-title">10 chương, 8 tiếng,<br>Zero → Hero</h2>
+      <p class="section-sub">Mỗi chương là một bước tiến cụ thể. Học xong là làm được, không có chương "thừa".</p>
+    </div>
+    <div class="chapters">
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">01</span></div><div class="chapter-content"><h4>Tư duy "Vibe Coding" — Lập trình kiểu mới</h4><p>Hiểu vì sao thời của "code tay từng dòng" đã qua. Cách AI thay đổi cuộc chơi và bạn nên ở đâu trong đó.</p></div><div class="chapter-time">~30 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">02</span></div><div class="chapter-content"><h4>Setup môi trường — Cài đặt không đau đầu</h4><p>Cài đặt Claude Code, VS Code, Node.js và các tool cần thiết. Không lý thuyết, làm theo là chạy.</p></div><div class="chapter-time">~25 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">03</span></div><div class="chapter-content"><h4>Nghệ thuật viết Prompt — Nói AI hiểu liền</h4><p>Công thức prompt 5 lớp để AI hiểu đúng ý ngay lần đầu, không phải sửa đi sửa lại.</p></div><div class="chapter-time">~50 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">04</span></div><div class="chapter-content"><h4>Project 1 — Build web app đầu tiên</h4><p>Từ ý tưởng đến giao diện chạy thật trong 45 phút. Tự tay làm, không copy-paste.</p></div><div class="chapter-time">~60 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">05</span></div><div class="chapter-content"><h4>Workflow chuyên nghiệp với AI</h4><p>Cách dùng AI bài bản như senior dev: brainstorm → planning → coding → debugging.</p></div><div class="chapter-time">~50 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">06</span></div><div class="chapter-content"><h4>Debug như Pro — Khi AI "đi sai"</h4><p>Cách nhìn lỗi, mô tả lỗi cho AI và sửa nhanh gọn. Không còn sợ màn hình đỏ.</p></div><div class="chapter-time">~40 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">07</span></div><div class="chapter-content"><h4>Project 2 — Desktop App với Electron</h4><p>Build một app desktop hoàn chỉnh, có giao diện, có chức năng, có icon riêng.</p></div><div class="chapter-time">~75 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">08</span></div><div class="chapter-content"><h4>Database & API — Kết nối backend không khó</h4><p>Lưu data, kết nối API bên ngoài, gọi LLM trong app của bạn — tất cả với prompt.</p></div><div class="chapter-time">~55 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">09</span></div><div class="chapter-content"><h4>Đóng gói & Phân phối — Build installer</h4><p>Đóng gói app thành file .exe / .dmg, ký số, phát hành. Sẵn sàng để bán hoặc tặng.</p></div><div class="chapter-time">~45 phút</div></div>
+      <div class="chapter reveal"><div class="chapter-num"><span class="ch-big">10</span></div><div class="chapter-content"><h4>Capstone — Project cá nhân từ A đến Z</h4><p>Tự chọn 1 ý tưởng và build hoàn chỉnh. Có mentor review trực tiếp.</p></div><div class="chapter-time">~90 phút</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="included">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">04 · Bạn nhận được gì?</div>
+      <h2 class="section-title">Trong khóa học có gì?</h2>
+      <p class="section-sub">Mua một lần, dùng trọn đời. Đây là toàn bộ những gì bạn nhận được khi đăng ký.</p>
+    </div>
+    <div class="included-grid">
+      <div class="included-card reveal"><div class="included-icon">🎬</div><h4>10 chương video HD</h4><p>Hơn 8 tiếng video chất lượng cao, có phụ đề tiếng Việt, xem được cả trên di động.</p></div>
+      <div class="included-card reveal"><div class="included-icon">📘</div><h4>Tài liệu PDF đầy đủ</h4><p>Mỗi chương có handbook PDF tóm tắt, công thức prompt, checklist thực hành.</p></div>
+      <div class="included-card reveal"><div class="included-icon">🧩</div><h4>Source code các project</h4><p>Tất cả code của các project mẫu trong khóa, kèm comment giải thích chi tiết.</p></div>
+      <div class="included-card reveal"><div class="included-icon">📝</div><h4>Bài tập + đáp án</h4><p>Hơn 30 bài tập thực hành sau mỗi chương, có đáp án mẫu và mentor review.</p></div>
+      <div class="included-card reveal"><div class="included-icon">👥</div><h4>Cộng đồng học viên</h4><p>Nhóm Zalo + Discord private chỉ dành cho học viên. Hỏi đáp, network, tìm partner.</p></div>
+      <div class="included-card reveal"><div class="included-icon">♾️</div><h4>Truy cập trọn đời + Update miễn phí</h4><p>Mua một lần, học mãi mãi. Khóa được cập nhật mỗi quý theo AI mới nhất, không phụ phí.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">05 · Kết quả sau khóa</div>
+      <h2 class="section-title">Bạn sẽ làm được gì?</h2>
+      <p class="section-sub">Không phải chỉ "biết thêm" — bạn sẽ tự tay làm được những thứ trước giờ phải đi thuê.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card reveal"><div class="num">01</div><div><h4>Build app desktop hoàn chỉnh</h4><p>Có icon, có installer, chạy trên Windows/Mac/Linux — sẵn sàng phân phối.</p></div></div>
+      <div class="result-card reveal"><div class="num">02</div><div><h4>Viết prompt chuyên nghiệp</h4><p>AI hiểu đúng ý ngay lần đầu, không phải sửa đi sửa lại 5-7 lần.</p></div></div>
+      <div class="result-card reveal"><div class="num">03</div><div><h4>Debug như senior dev</h4><p>Mô tả lỗi đúng cách, AI tìm gốc rễ và sửa giúp bạn trong vài phút.</p></div></div>
+      <div class="result-card reveal"><div class="num">04</div><div><h4>Tự lên kiến trúc dự án</h4><p>Biết chia module, quyết định công nghệ, không còn phụ thuộc dev khác.</p></div></div>
+      <div class="result-card reveal"><div class="num">05</div><div><h4>Tiết kiệm chi phí thuê dev</h4><p>Tự làm được prototype, MVP — chỉ thuê dev khi cần scale lớn.</p></div></div>
+      <div class="result-card reveal"><div class="num">06</div><div><h4>Portfolio thực tế để show</h4><p>Có sản phẩm thật chạy trên máy, không phải mớ certificate vô dụng.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="instructor">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">06 · Giảng viên</div>
+      <h2 class="section-title">Ai sẽ dạy bạn?</h2>
+    </div>
+    <div class="instructor reveal">
+      <div class="instructor-mascot">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="profBodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+            <linearGradient id="profScreenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e1b4b"/>
+              <stop offset="100%" stop-color="#0a0820"/>
+            </linearGradient>
+          </defs>
+          <polygon points="80,40 220,40 230,55 70,55" fill="#0a0820" stroke="#fde68a" stroke-width="2"/>
+          <rect x="120" y="40" width="60" height="15" fill="#0a0820"/>
+          <line x1="220" y1="48" x2="245" y2="40" stroke="#fde68a" stroke-width="2"/>
+          <circle cx="248" cy="40" r="6" fill="#fde68a"/>
+          <line x1="248" y1="46" x2="248" y2="65" stroke="#fde68a" stroke-width="1.5"/>
+          <rect x="80" y="65" width="140" height="120" rx="30" fill="url(#profBodyGrad)" stroke="#fff" stroke-width="2" stroke-opacity="0.3"/>
+          <rect x="100" y="90" width="100" height="70" rx="14" fill="url(#profScreenGrad)" stroke="#22d3ee" stroke-width="1.5"/>
+          <rect x="108" y="108" width="34" height="22" rx="6" fill="none" stroke="#fde68a" stroke-width="2"/>
+          <rect x="158" y="108" width="34" height="22" rx="6" fill="none" stroke="#fde68a" stroke-width="2"/>
+          <line x1="142" y1="119" x2="158" y2="119" stroke="#fde68a" stroke-width="2"/>
+          <circle cx="125" cy="119" r="4" fill="#22d3ee">
+            <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="175" cy="119" r="4" fill="#22d3ee">
+            <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <path d="M 130 142 Q 140 138 150 142 Q 160 138 170 142" stroke="#fde68a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="80" cy="110" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <circle cx="80" cy="140" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <circle cx="220" cy="110" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <circle cx="220" cy="140" r="6" fill="#0a0820" stroke="#fff" stroke-opacity="0.3"/>
+          <rect x="100" y="190" width="100" height="60" rx="14" fill="url(#profBodyGrad)" stroke="#fff" stroke-width="2" stroke-opacity="0.3"/>
+          <polygon points="140,205 160,205 170,215 160,225 140,225 130,215" fill="#f0abfc"/>
+          <circle cx="150" cy="215" r="4" fill="#0a0820"/>
+          <rect x="65" y="195" width="20" height="40" rx="10" fill="url(#profBodyGrad)"/>
+          <rect x="215" y="195" width="20" height="40" rx="10" fill="url(#profBodyGrad)"/>
+          <rect x="50" y="240" width="50" height="35" fill="#fde68a" stroke="#0a0820" stroke-width="2" rx="2"/>
+          <line x1="75" y1="240" x2="75" y2="275" stroke="#0a0820" stroke-width="1"/>
+          <text x="60" y="262" font-size="8" fill="#0a0820" font-weight="bold">AI</text>
+          <line x1="225" y1="230" x2="265" y2="245" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="150" cy="285" rx="70" ry="6" fill="#000" opacity="0.3"/>
+        </svg>
+      </div>
+      <div>
+        <h3>
+          GS. AI Robotron 9000
+          <span class="joke">⚡ Đúng vậy, AI dạy bạn dùng AI. Méo logic không?</span>
+        </h3>
+        <div class="role">Giảng viên không cần ngủ · Robot tiến sĩ ngành Prompt Engineering</div>
+        <p>
+          Xin chào! Tôi là mascot AI vui tính được "thuê" để đại diện cho khóa học này. Lý do? Vì tôi không cần lương, không cần đi vệ sinh, và biết tất cả mọi prompt trên đời.
+          Nói nghiêm túc: <strong style="color:var(--text)">nội dung khóa được biên soạn bởi đội ngũ mentor có kinh nghiệm thực tế</strong> — tôi chỉ là gương mặt đại diện cho vui thôi. Bạn sẽ học và làm việc trực tiếp với người thật.
+        </p>
+        <div class="instructor-creds">
+          <span class="cred special">⚡ 24/7 Active</span>
+          <span class="cred">∞ năm code</span>
+          <span class="cred">0 giờ ngủ</span>
+          <span class="cred">100% Vibe</span>
+          <span class="cred">∞ prompts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">07 · Đánh giá học viên</div>
+      <h2 class="section-title">Học viên nói gì?</h2>
+      <p class="section-sub">Hơn 500 học viên đã hoàn thành khóa học. Đây là những gì họ chia sẻ.</p>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Mình từng học code 6 tháng mà không ra gì. Sau khóa này 1 tuần, mình đã có app desktop chạy thật rồi. Đáng tiền hơn nhiều khóa nghìn đô khác."</p><div class="testimonial-author"><div class="avatar">MH</div><div class="info"><strong>Minh Hà</strong><span>Marketing Manager · TP.HCM</span></div></div></div>
+      <div class="testimonial reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Bài tập rất thực tế, mentor review nhiệt tình. Cảm giác như có người ngồi cùng coding chứ không phải xem video một mình rồi tự loay hoay."</p><div class="testimonial-author"><div class="avatar">TA</div><div class="info"><strong>Tuấn Anh</strong><span>Product Owner · Hà Nội</span></div></div></div>
+      <div class="testimonial reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Không ngờ là dân kế toán như mình cũng build được tool tính lương cho công ty. Khóa này thực sự thay đổi cách mình làm việc."</p><div class="testimonial-author"><div class="avatar">LP</div><div class="info"><strong>Lan Phương</strong><span>Kế toán trưởng · Đà Nẵng</span></div></div></div>
+      <div class="testimonial reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Mình là freelance designer, học xong là tự build được portfolio site cho khách thay vì đi thuê dev. Tiết kiệm cả triệu đồng mỗi project."</p><div class="testimonial-author"><div class="avatar">QV</div><div class="info"><strong>Quang Vinh</strong><span>Designer Freelance</span></div></div></div>
+      <div class="testimonial reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Cách giảng dạy rất thực tế, không màu mè. Mỗi chương đều có project thật để làm theo. Hỗ trợ trong cộng đồng cũng cực nhiệt tình."</p><div class="testimonial-author"><div class="avatar">NK</div><div class="info"><strong>Ngọc Khánh</strong><span>Founder · Startup</span></div></div></div>
+      <div class="testimonial reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Từ một người sợ terminal đen ngòm, giờ mình có thể ngồi vibe code 4-5 tiếng/ngày. Cuộc đời thay đổi 180 độ luôn."</p><div class="testimonial-author"><div class="avatar">HT</div><div class="info"><strong>Hoàng Trung</strong><span>Business Analyst</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag" style="justify-content:center">08 · Học phí</div>
+      <h2 class="section-title">Chọn gói phù hợp với bạn</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center">Ưu đãi Early Bird đến hết tháng — sau đó giá sẽ tăng lên mức gốc.</p>
+    </div>
+    <div class="pricing-wrap">
+      <div class="price-card reveal">
+        <h3>Starter</h3>
+        <p class="desc">Dành cho người mới bắt đầu, muốn thử trước.</p>
+        <div class="price"><span class="amount">499K</span></div>
+        <div class="price-original">Giá gốc: 999K</div>
+        <ul class="price-features">
+          <li>Toàn bộ 10 chương video</li>
+          <li>Truy cập trọn đời</li>
+          <li>Tài liệu PDF kèm theo</li>
+          <li>Cập nhật miễn phí</li>
+        </ul>
+        <a href="#" class="price-cta outline">Chọn gói Starter</a>
+      </div>
+      <div class="price-card featured reveal">
+        <h3>Pro <span style="color:var(--cyan)">⚡</span></h3>
+        <p class="desc">Gói được chọn nhiều nhất — full toàn bộ giá trị.</p>
+        <div class="price"><span class="amount">1.299K</span></div>
+        <div class="price-original">Giá gốc: 2.999K</div>
+        <ul class="price-features">
+          <li>Tất cả ở gói Starter</li>
+          <li><strong style="color:var(--text)">Source code đầy đủ các project</strong></li>
+          <li>Bài tập + đáp án + mentor review</li>
+          <li>Cộng đồng học viên private</li>
+          <li>Q&A trực tiếp 1-1 với mentor</li>
+          <li>Certificate hoàn thành</li>
+        </ul>
+        <a href="#" class="price-cta primary">Chọn gói Pro →</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);margin-top:32px;font-size:14px">💳 Hỗ trợ chuyển khoản, Momo, ZaloPay · Hoàn 100% trong 7 ngày nếu không hài lòng.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag" style="justify-content:center">09 · Câu hỏi thường gặp</div>
+      <h2 class="section-title">Bạn còn băn khoăn gì?</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center">Tổng hợp những câu hỏi học viên hay gặp nhất. Nếu chưa có câu trả lời, cứ inbox nhé.</p>
+    </div>
+    <div class="faq">
+      <details class="faq-item reveal"><summary>Tôi hoàn toàn không biết code, có học được không?</summary><div class="answer">Hoàn toàn được. Khóa học thiết kế cho người chưa từng code — bạn chỉ cần biết dùng máy tính cơ bản. Mọi thứ phức tạp sẽ do AI làm, bạn chỉ cần biết "nói chuyện" với nó đúng cách.</div></details>
+      <details class="faq-item reveal"><summary>Tôi cần chuẩn bị thiết bị gì?</summary><div class="answer">Một chiếc laptop (Windows/Mac/Linux đều được), kết nối internet ổn định và tài khoản Claude (có thể dùng bản miễn phí). Mọi tool khác sẽ được hướng dẫn cài đặt trong chương 2.</div></details>
+      <details class="faq-item reveal"><summary>Học bao lâu thì xong?</summary><div class="answer">Tổng thời lượng video khoảng 8 tiếng. Nhưng để thực hành đầy đủ, bạn nên dành 2-3 tuần học thoải mái. Khóa truy cập trọn đời nên không có áp lực thời gian.</div></details>
+      <details class="faq-item reveal"><summary>Học xong có làm được sản phẩm bán được không?</summary><div class="answer">Có. Chương 9-10 hướng dẫn đóng gói app thành installer hoàn chỉnh, có thể phân phối hoặc bán ngay. Nhiều học viên đã có doanh thu đầu tiên trong vòng 1-2 tháng sau khóa.</div></details>
+      <details class="faq-item reveal"><summary>Có hỗ trợ sau khi học xong không?</summary><div class="answer">Có, gói Pro có quyền vào cộng đồng học viên private, được hỏi đáp với mentor và các học viên khác. Hỗ trợ trọn đời.</div></details>
+      <details class="faq-item reveal"><summary>Nếu học không hợp thì sao?</summary><div class="answer">Cam kết hoàn tiền 100% trong 7 ngày đầu, không hỏi lý do. Bạn không mất gì khi thử.</div></details>
+      <details class="faq-item reveal"><summary>Mascot AI thật sự dạy à? 😅</summary><div class="answer">Haha, không. Đó chỉ là nhân vật đại diện cho khóa học, vì chúng tôi nghĩ "AI dạy bạn dùng AI" nghe rất hợp lý. Nội dung thật được biên soạn bởi đội ngũ mentor giàu kinh nghiệm trong ngành. Bạn sẽ được học và làm việc trực tiếp với người thật.</div></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding:60px 0 100px">
+  <div class="container">
+    <div class="final-cta reveal">
+      <h2>Sẵn sàng biến ý tưởng <br>thành sản phẩm thật?</h2>
+      <p>Tham gia cùng hơn 500 học viên đã đổi cách họ làm việc. Khóa học đang trong giai đoạn Early Bird — đăng ký ngay hôm nay.</p>
+      <a href="#pricing" class="btn-primary" style="position:relative">
+        <span>🚀 Đăng ký Early Bird ngay</span><span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 AI Mastery Pro · Made with AI & love · <a href="#">Liên hệ</a> · <a href="#">Chính sách bảo mật</a></p>
+  </div>
+</footer>
+
+<!-- Floating companion robot - bay theo scroll -->
+<div class="companion-bubble" id="companionBubble">Hello! 👋</div>
+<a href="#pricing" class="floating-mascot" id="floatingMascot" aria-label="Đăng ký khóa học">
+  <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="floatBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#67e8f9"/>
+        <stop offset="100%" stop-color="#a78bfa"/>
+      </linearGradient>
+      <linearGradient id="floatScreen" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0a0820"/>
+        <stop offset="100%" stop-color="#1e1b4b"/>
+      </linearGradient>
+    </defs>
+    <!-- Antenna -->
+    <line x1="150" y1="50" x2="150" y2="30" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="150" cy="25" r="9" fill="#f0abfc">
+      <animate attributeName="r" values="9;12;9" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Head -->
+    <rect x="80" y="55" width="140" height="120" rx="30" fill="url(#floatBody)" stroke="#fff" stroke-width="2" stroke-opacity="0.4"/>
+    <!-- Screen -->
+    <rect x="100" y="80" width="100" height="70" rx="14" fill="url(#floatScreen)" stroke="#22d3ee" stroke-width="2"/>
+    <!-- Eyes -->
+    <g id="floating-eyes">
+      <circle cx="125" cy="115" r="10" fill="#22d3ee">
+        <animate attributeName="r" values="10;10;1;10;10" dur="3s" repeatCount="indefinite" keyTimes="0;0.45;0.5;0.55;1"/>
+      </circle>
+      <circle cx="175" cy="115" r="10" fill="#22d3ee">
+        <animate attributeName="r" values="10;10;1;10;10" dur="3s" repeatCount="indefinite" keyTimes="0;0.45;0.5;0.55;1"/>
+      </circle>
+    </g>
+    <!-- Smile -->
+    <path d="M 128 138 Q 150 150 172 138" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Side bolts -->
+    <circle cx="80" cy="100" r="6" fill="#0a0820"/>
+    <circle cx="80" cy="130" r="6" fill="#0a0820"/>
+    <circle cx="220" cy="100" r="6" fill="#0a0820"/>
+    <circle cx="220" cy="130" r="6" fill="#0a0820"/>
+    <!-- Body -->
+    <rect x="100" y="180" width="100" height="60" rx="14" fill="url(#floatBody)" stroke="#fff" stroke-width="2" stroke-opacity="0.4"/>
+    <!-- Chest light -->
+    <circle cx="150" cy="210" r="11" fill="#f0abfc">
+      <animate attributeName="fill-opacity" values="0.4;1;0.4" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Arms -->
+    <rect x="65" y="185" width="20" height="40" rx="10" fill="url(#floatBody)"/>
+    <rect x="215" y="185" width="20" height="40" rx="10" fill="url(#floatBody)"/>
+    <!-- Hands -->
+    <circle cx="75" cy="230" r="13" fill="#67e8f9"/>
+    <circle cx="225" cy="230" r="13" fill="#67e8f9">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 225 200; 25 225 200; -15 225 200; 0 225 200"
+        dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Mini rocket flame underneath -->
+    <path d="M 130 245 Q 140 270 150 250 Q 160 270 170 245 Z" fill="#22d3ee" opacity="0.6">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="0.4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 138 245 Q 145 260 150 248 Q 155 260 162 245 Z" fill="#fde68a" opacity="0.8">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="0.3s" repeatCount="indefinite"/>
+    </path>
+  </svg>
+</a>
+
+<script>
+// Custom cursor
+const cursorDot = document.getElementById('cursorDot');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursorDot.style.left = mouseX + 'px';
+  cursorDot.style.top = mouseY + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  cursorRing.style.left = ringX + 'px';
+  cursorRing.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.querySelectorAll('a, button, .chapter, .problem-card, .price-card, .included-card, .faq-item summary, .partner-logo').forEach(el => {
+  el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+});
+
+// Particle background
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const particles = [];
+const PARTICLE_COUNT = window.innerWidth < 768 ? 40 : 80;
+class Particle {
+  constructor(){ this.reset(); this.y = Math.random() * canvas.height; }
+  reset(){
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedY = -(Math.random() * 0.4 + 0.1);
+    this.speedX = (Math.random() - 0.5) * 0.2;
+    this.opacity = Math.random() * 0.5 + 0.2;
+    const colors = ['rgba(34,211,238,', 'rgba(167,139,250,', 'rgba(240,171,252,'];
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+  }
+  update(){
+    this.y += this.speedY; this.x += this.speedX;
+    if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10){
+      this.reset(); this.y = canvas.height + 10;
+    }
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color + this.opacity + ')';
+    ctx.fill();
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = this.color + '1)';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+}
+for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+function animateBg(){
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  for (let i = 0; i < particles.length; i++){
+    for (let j = i+1; j < particles.length; j++){
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120){
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(167,139,250,${0.15 * (1 - dist/120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateBg);
+}
+animateBg();
+
+// Mascot looks at cursor
+const heroMascot = document.getElementById('heroMascot');
+const mascotEyes = document.getElementById('mascot-eyes');
+document.addEventListener('mousemove', (e) => {
+  if (!heroMascot) return;
+  const rect = heroMascot.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = (e.clientX - cx) / window.innerWidth;
+  const dy = (e.clientY - cy) / window.innerHeight;
+  heroMascot.style.transform = `rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg)`;
+  if (mascotEyes){
+    const eyeX = Math.max(-3, Math.min(3, dx * 6));
+    const eyeY = Math.max(-3, Math.min(3, dy * 6));
+    mascotEyes.style.transform = `translate(${eyeX}px, ${eyeY}px)`;
+  }
+});
+
+// 3D Tilt on cards
+document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotateY = ((x - cx) / cx) * 6;
+    const rotateX = -((y - cy) / cy) * 6;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.problem-grid, .included-grid, .results-grid, .testimonials, .chapters, .pricing-wrap, .faq, .partners-track').forEach(parent => {
+  Array.from(parent.children).forEach((child, i) => {
+    if (child.classList.contains('reveal')) {
+      child.style.transitionDelay = (i * 80) + 'ms';
+    }
+  });
+});
+
+// Animated counter
+const statValues = document.querySelectorAll('.stat .val[data-count]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1500;
+      const start = performance.now();
+      function tick(now){
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = Math.floor(target * eased);
+        el.textContent = value + (target >= 500 ? '+' : '') + suffix;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+statValues.forEach(v => counterObserver.observe(v));
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 120;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    if (scrollY >= top && scrollY < top + height) {
+      navLinks.forEach(link => {
+        link.style.color = '';
+        link.style.background = '';
+        if (link.getAttribute('href') === '#' + id) {
+          link.style.color = 'var(--text)';
+          link.style.background = 'var(--surface)';
+        }
+      });
+    }
+  });
+});
+
+// Speech bubble rotating messages
+const speechBubble = document.querySelector('.speech-bubble');
+if (speechBubble){
+  const messages = [
+    'Mua khóa học đi mà! 🥺<br>Tôi cô đơn lắm rồi 🤖',
+    'Tôi sẽ dạy bạn dùng AI! ⚡<br>Yes — AI dạy AI 🤯',
+    '500 người đã đăng ký rồi 👀<br>Còn bạn thì sao?',
+    'Click <b>Bắt đầu ngay</b> đi 👆<br>Tôi tin bạn!',
+    'Đăng ký Early Bird kẻo lỡ! ⏰<br>Hết tháng là tăng giá đó 💸'
+  ];
+  let idx = 0;
+  setInterval(() => {
+    idx = (idx + 1) % messages.length;
+    speechBubble.style.opacity = '0';
+    setTimeout(() => {
+      speechBubble.innerHTML = messages[idx];
+      speechBubble.style.opacity = '1';
+    }, 300);
+  }, 5000);
+}
+
+// ===== FLOATING COMPANION ROBOT =====
+const floatingMascot = document.getElementById('floatingMascot');
+const companionBubble = document.getElementById('companionBubble');
+const floatingEyes = document.getElementById('floating-eyes');
+
+// Messages theo từng section
+const sectionMessages = {
+  'problem': '😱 Có thấy quen không?',
+  'solution': '✨ Đây là giải pháp đó!',
+  'curriculum': '📚 10 chương xịn xò!',
+  'included': '🎁 Trọn gói luôn nè!',
+  'results': '🚀 Bạn sẽ làm được!',
+  'instructor': '👋 Hello, là tôi đây!',
+  'testimonials': '⭐ 500 người mê rồi!',
+  'pricing': '💎 Click đăng ký nào!',
+  'faq': '🤔 Còn thắc mắc à?'
+};
+
+let bubbleTimeout;
+let lastSection = '';
+let scrollTimeout;
+
+function showBubbleMessage(message){
+  if (!companionBubble) return;
+  clearTimeout(bubbleTimeout);
+  companionBubble.innerHTML = message;
+  companionBubble.classList.add('visible');
+  bubbleTimeout = setTimeout(() => {
+    companionBubble.classList.remove('visible');
+  }, 3000);
+}
+
+// Show/hide floating mascot dựa trên scroll
+window.addEventListener('scroll', () => {
+  if (!floatingMascot) return;
+  const scrollY = window.scrollY;
+  const heroHeight = window.innerHeight * 0.7;
+
+  if (scrollY > heroHeight){
+    floatingMascot.classList.add('visible');
+  } else {
+    floatingMascot.classList.remove('visible');
+    companionBubble.classList.remove('visible');
+  }
+
+  // Detect section đang xem
+  const allSections = document.querySelectorAll('section[id]');
+  let currentSection = '';
+  allSections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    if (scrollY + 200 >= top && scrollY + 200 < top + height){
+      currentSection = section.getAttribute('id');
+    }
+  });
+
+  // Khi đổi section, show bubble với message mới
+  if (currentSection && currentSection !== lastSection && sectionMessages[currentSection]){
+    lastSection = currentSection;
+    if (floatingMascot.classList.contains('visible')){
+      showBubbleMessage(sectionMessages[currentSection]);
+    }
+  }
+
+  // Auto-hide bubble khi đang scroll nhanh
+  clearTimeout(scrollTimeout);
+  scrollTimeout = setTimeout(() => {
+    // Không làm gì - bubble sẽ tự ẩn sau timeout
+  }, 150);
+});
+
+// Mắt robot nhìn theo cursor
+document.addEventListener('mousemove', (e) => {
+  if (!floatingEyes || !floatingMascot.classList.contains('visible')) return;
+  const rect = floatingMascot.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = (e.clientX - cx) / window.innerWidth;
+  const dy = (e.clientY - cy) / window.innerHeight;
+  const eyeX = Math.max(-4, Math.min(4, dx * 8));
+  const eyeY = Math.max(-4, Math.min(4, dy * 8));
+  floatingEyes.style.transform = `translate(${eyeX}px, ${eyeY}px)`;
+});
+
+// Click vào robot: cũng show một message vui
+if (floatingMascot){
+  floatingMascot.addEventListener('mouseenter', () => {
+    const hoverMessages = [
+      '🎯 Click vào tôi để đăng ký nè!',
+      '⚡ Bạn sắp thành Pro rồi!',
+      '🤖 Tôi tin bạn làm được!',
+      '🚀 Đi thôi, không lùi nữa!',
+      '💎 Early Bird đang chờ!'
+    ];
+    showBubbleMessage(hoverMessages[Math.floor(Math.random() * hoverMessages.length)]);
+  });
+}
+</script>
+
+</body>
+</html>
